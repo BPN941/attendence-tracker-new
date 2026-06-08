@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Attendance Tracker — Premium Dashboard</title>
+  <!-- Google Fonts for premium feel -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="app-container">
+    <header class="app-header">
+      <div class="logo-area">
+        <div class="logo-icon"><i data-lucide="bar-chart-3"></i></div>
+        <h1>Attendance Tracker</h1>
+      </div>
+      <p class="subtitle">Track your classes, monitor attendance rates, and stay on top of your semester.</p>
+    </header>
+
+    <main class="app-main-layout">
+      <!-- Sidebar Controls: Forms -->
+      <section class="controls-panel">
+        <div class="panel-card">
+          <h3><i data-lucide="plus-circle" class="panel-icon"></i> Add New Subject</h3>
+          <form id="subject-form" class="styled-form">
+            <div class="form-group">
+              <label for="subject-name">Subject Name</label>
+              <input type="text" id="subject-name" placeholder="e.g., Advanced Mathematics" required autocomplete="off">
+            </div>
+            <button type="submit" class="btn btn-primary">
+              <i data-lucide="plus" class="btn-icon"></i> Add Subject
+            </button>
+          </form>
+        </div>
+
+        <div class="panel-card">
+          <h3><i data-lucide="calendar" class="panel-icon"></i> Mark Attendance</h3>
+          <form id="attendance-form" class="styled-form">
+            <div class="form-group">
+              <label for="attendance-subject">Subject</label>
+              <div class="select-wrapper">
+                <select id="attendance-subject" required>
+                  <option value="">Select a subject...</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="attendance-date">Date</label>
+                <input type="date" id="attendance-date" required>
+              </div>
+
+              <div class="form-group">
+                <label for="attendance-status">Status</label>
+                <div class="select-wrapper">
+                  <select id="attendance-status" required>
+                    <option value="present">Present</option>
+                    <option value="absent">Absent</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-success">
+              <i data-lucide="check" class="btn-icon"></i> Submit Attendance
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <!-- Main Display: Subjects List -->
+      <section class="display-panel">
+        <div class="panel-card display-card">
+          <div class="panel-header">
+            <h3><i data-lucide="book-open" class="panel-icon"></i> Your Subjects</h3>
+          </div>
+          <ul id="subjects-ul" class="subjects-grid">
+            <!-- Cards will be injected dynamically -->
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <p>Attendance Tracker &copy; 2026. Powered by Turso Database & libSQL.</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
